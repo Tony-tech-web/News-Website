@@ -120,12 +120,29 @@ function App() {
             // Firebase uses this DB to persist auth state
             indexedDB.deleteDatabase('firebaseLocalStorageDb');
           }
+          // Clear any Firebase web storage keys that might linger
+          if (window && window.localStorage) {
+            Object.keys(localStorage)
+              .filter((k) => k.startsWith('firebase:'))
+              .forEach((k) => localStorage.removeItem(k));
+          }
+          if (window && window.sessionStorage) {
+            Object.keys(sessionStorage)
+              .filter((k) => k.startsWith('firebase:'))
+              .forEach((k) => sessionStorage.removeItem(k));
+          }
         } catch (e) {
-          // ignore
+          // ignore cleanup errors
         }
         setUser(null);
         localStorage.removeItem('attendanceUser');
         navigate('/login', { replace: true });
+        // Hard reload to ensure all in-memory state is reset and listeners re-evaluate
+        setTimeout(() => {
+          if (typeof window !== 'undefined') {
+            window.location.reload();
+          }
+        }, 0);
       }
     };
 
