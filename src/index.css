@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles that extend Tailwind */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --shadow-color: 0 0 0;
+    --shadow-elevation-low: 0 1px 2px 0 rgb(var(--shadow-color) / 0.05);
+    --shadow-elevation-medium: 0 4px 6px -1px rgb(var(--shadow-color) / 0.1), 0 2px 4px -2px rgb(var(--shadow-color) / 0.1);
+    --shadow-elevation-high: 0 10px 15px -3px rgb(var(--shadow-color) / 0.1), 0 4px 6px -4px rgb(var(--shadow-color) / 0.1);
+  }
+  
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Button Components */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary-600 text-white shadow hover:bg-primary-700 h-9 px-4 py-2;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-secondary-100 text-secondary-900 shadow-sm hover:bg-secondary-200 h-9 px-4 py-2;
+  }
+  
+  .btn-student {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-student-600 text-white shadow hover:bg-student-700 h-9 px-4 py-2;
+  }
+  
+  .btn-staff {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-staff-600 text-white shadow hover:bg-staff-700 h-9 px-4 py-2;
+  }
+  
+  .btn-admin {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-admin-600 text-white shadow hover:bg-admin-700 h-9 px-4 py-2;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2;
+  }
+  
+  /* Legacy 3D button for backward compatibility */
+  .btn-3d {
+    @apply btn-primary transform transition-all duration-150 translate-y-0 active:translate-y-1 shadow-lg active:shadow-md;
+  }
+  
+  /* Card Components */
+  .card {
+    @apply rounded-xl border bg-card text-card-foreground shadow;
+  }
+  
+  .card-header {
+    @apply flex flex-col space-y-1.5 p-6;
+  }
+  
+  .card-title {
+    @apply font-semibold leading-none tracking-tight;
+  }
+  
+  .card-description {
+    @apply text-sm text-muted-foreground;
+  }
+  
+  .card-content {
+    @apply p-6 pt-0;
+  }
+  
+  .card-footer {
+    @apply flex items-center p-6 pt-0;
+  }
+  
+  /* Legacy card for backward compatibility */
+  .card-3d {
+    @apply card hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  /* Input Components */
+  .input {
+    @apply flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  .input-field {
+    @apply input;
+  }
+  
+  .textarea {
+    @apply flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  .select {
+    @apply flex h-9 w-full items-center justify-between rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  /* Badge Components */
+  .badge {
+    @apply inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+  
+  .badge-default {
+    @apply badge border-transparent bg-primary-600 text-primary-50 shadow hover:bg-primary-700;
+  }
+  
+  .badge-secondary {
+    @apply badge border-transparent bg-secondary-100 text-secondary-900 hover:bg-secondary-200;
+  }
+  
+  .badge-success {
+    @apply badge border-transparent bg-success-100 text-success-800 hover:bg-success-200;
+  }
+  
+  .badge-warning {
+    @apply badge border-transparent bg-warning-100 text-warning-800 hover:bg-warning-200;
+  }
+  
+  .badge-error {
+    @apply badge border-transparent bg-error-100 text-error-800 hover:bg-error-200;
+  }
+  
+  .badge-outline {
+    @apply badge text-foreground;
+  }
+  
+  /* Alert Components */
+  .alert {
+    @apply relative w-full rounded-lg border px-4 py-3 text-sm [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground [&>svg~*]:pl-7;
+  }
+  
+  .alert-default {
+    @apply alert bg-background text-foreground;
+  }
+  
+  .alert-success {
+    @apply alert border-success-200 bg-success-50 text-success-800 [&>svg]:text-success-600;
+  }
+  
+  .alert-warning {
+    @apply alert border-warning-200 bg-warning-50 text-warning-800 [&>svg]:text-warning-600;
+  }
+  
+  .alert-error {
+    @apply alert border-error-200 bg-error-50 text-error-800 [&>svg]:text-error-600;
+  }
+  
+  /* Utility Classes */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-700;
+  }
+  
+  .gradient-student {
+    @apply bg-gradient-to-r from-student-500 to-student-700;
+  }
+  
+  .gradient-staff {
+    @apply bg-gradient-to-r from-staff-500 to-staff-700;
+  }
+  
+  .gradient-admin {
+    @apply bg-gradient-to-r from-admin-500 to-admin-700;
+  }
+}
+
+/* Parallax background effect */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 3D Button effect */
+.btn-3d:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: inherit;
+  transform: translateY(-4px);
+  transition: transform 0.15s ease;
+  pointer-events: none;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
