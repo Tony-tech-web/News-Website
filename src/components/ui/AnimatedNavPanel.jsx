@@ -12,10 +12,10 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '🏠', color: 'from-blue-500 to-purple-600' },
-    { 
-      id: 'news', 
-      label: 'News Flash', 
-      icon: '📰', 
+    {
+      id: 'news',
+      label: 'News Flash',
+      icon: '📰',
       color: 'from-green-500 to-teal-600',
       subItems: [
         { id: 'news-published', label: 'Published News', icon: '📄' },
@@ -23,10 +23,10 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
         { id: 'news-submit', label: 'Submit News', icon: '✍️' }
       ]
     },
-    { 
-      id: 'users', 
-      label: 'Users', 
-      icon: '👥', 
+    {
+      id: 'users',
+      label: 'Users',
+      icon: '👥',
       color: 'from-cyan-500 to-blue-600',
       subItems: [
         { id: 'users-all', label: 'All Users', icon: '👥' },
@@ -35,10 +35,10 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
       ]
     },
     { id: 'messages', label: 'Messages', icon: '💬', color: 'from-pink-500 to-rose-600' },
-    { 
-      id: 'profile', 
-      label: 'Profile', 
-      icon: '👤', 
+    {
+      id: 'profile',
+      label: 'Profile',
+      icon: '👤',
       color: 'from-orange-500 to-red-600',
       subItems: [
         { id: 'profile-view', label: 'View Profile', icon: '👁️' },
@@ -46,10 +46,10 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
         { id: 'profile-settings', label: 'Account Settings', icon: '⚙️' }
       ]
     },
-    { 
-      id: 'settings', 
-      label: 'Settings', 
-      icon: '⚙️', 
+    {
+      id: 'settings',
+      label: 'Settings',
+      icon: '⚙️',
       color: 'from-gray-500 to-slate-600',
       subItems: [
         { id: 'settings-general', label: 'General', icon: '🔧' },
@@ -173,16 +173,16 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
         {/* Main Panel */}
         <div className={`${isExpanded ? 'absolute inset-0 bg-gradient-to-b from-white/2 via-white/3 to-white/2 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden rounded-none' : 'absolute inset-0 rounded-full bg-white/10 border border-white/30 shadow-xl overflow-hidden'}`}>
           {isExpanded && (
-              <>
-                {/* Animated background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-b from-blue-500/2 via-purple-500/2 to-pink-500/2 animate-pulse" />
-                {/* Glassmorphism overlay */}
-                <div className="absolute inset-0 bg-white/2 backdrop-blur-sm" />
-              </>
-            )}
-          
+            <>
+              {/* Animated background gradient */}
+              <div className="absolute inset-0 bg-gradient-to-b from-blue-500/2 via-purple-500/2 to-pink-500/2 animate-pulse" />
+              {/* Glassmorphism overlay */}
+              <div className="absolute inset-0 bg-white/2 backdrop-blur-sm" />
+            </>
+          )}
+
           {/* Content */}
-            <div className={isExpanded ? "relative h-full flex flex-col items-start justify-start px-3 py-4" : "relative h-full flex items-center justify-center"}>
+          <div className={isExpanded ? "relative h-full flex flex-col items-start justify-start px-3 py-4" : "relative h-full flex items-center justify-center"}>
             <AnimatePresence mode="wait">
               {!isExpanded ? (
                 // Collapsed state - show menu icon
@@ -215,7 +215,7 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
                   className="flex flex-col w-full h-full"
                 >
                   {/* Navigation Items */}
-                  <div className="flex flex-col space-y-2 overflow-y-auto h-full px-2" style={{scrollbarWidth: 'none', msOverflowStyle: 'none'}}>
+                  <div className="flex flex-col space-y-2 overflow-y-auto h-full px-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                     {navItems.map((item, index) => (
                       <motion.div
                         key={item.id}
@@ -223,14 +223,16 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
                         initial="idle"
                         whileHover="hover"
                         whileTap="tap"
-                        className={`relative px-3 py-2 rounded-xl w-full cursor-pointer bg-gradient-to-r ${item.color} text-white font-medium text-sm shadow-lg ${
-                          activeTab === item.id ? 'ring-2 ring-white/50 scale-105' : ''
-                        }`}
+                        className={`relative px-3 py-2 rounded-xl w-full cursor-pointer bg-gradient-to-r ${item.color} text-white font-medium text-sm shadow-lg ${activeTab === item.id ? 'ring-2 ring-white/50 scale-105' : ''
+                          }`}
                         onHoverStart={() => {
                           setActiveItem(item.id);
                           if (item.subItems) {
                             setShowSubMenu(item.id);
                             setKeepNavOpen(true);
+                          } else {
+                            setShowSubMenu(null);
+                            setKeepNavOpen(false);
                           }
                         }}
                         onHoverEnd={() => {
@@ -309,7 +311,7 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
                             </motion.span>
                           )}
                         </div>
-                        
+
                         {/* Hover glow effect */}
                         <motion.div
                           className="absolute inset-0 rounded-full bg-white/20"
@@ -319,63 +321,63 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
                         />
                       </motion.div>
                     ))}
-                      
-                      {/* Floating Sub-Menu Overlay */}
-                      <AnimatePresence>
-                        {showSubMenu && navItems.find(item => item.id === showSubMenu)?.subItems && (
-                          <motion.div
-                            initial={{ opacity: 0, x: -20, scale: 0.95 }}
-                            animate={{ opacity: 1, x: 0, scale: 1 }}
-                            exit={{ opacity: 0, x: -20, scale: 0.95 }}
-                            transition={{ duration: 0.2, ease: "easeOut" }}
-                            className="fixed left-64 top-20 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/20 p-3 min-w-[220px] z-[60]"
-                            onMouseEnter={() => { setKeepNavOpen(true); setSubmenuHovered(true); }}
-                            onMouseLeave={() => {
-                              setShowSubMenu(null);
-                              setKeepNavOpen(false);
-                              setSubmenuHovered(false);
-                              if (!panelHovered) {
-                                setIsExpanded(false);
-                              }
-                            }}
-                          >
-                            <div className="space-y-1">
-                              {navItems.find(item => item.id === showSubMenu)?.subItems?.map((subItem, subIndex) => (
-                                <motion.div
-                                  key={subItem.id}
-                                  initial={{ opacity: 0, y: 10 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  transition={{ delay: subIndex * 0.05 }}
-                                  className="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer transition-all duration-200 group"
-                                  onClick={() => {
-                                    // Navigate to the corresponding route based on subItem id
-                                    const mainItem = navItems.find(item => item.id === showSubMenu);
-                                    if (mainItem) {
-                                      const baseRoute = `/${mainItem.id}`;
-                                      // Use onNavigate instead of directly changing window.location
-                                      if (onNavigate) {
-                                        onNavigate(subItem.id);
-                                      } else {
-                                        window.location.href = `${baseRoute}/${subItem.id.replace(`${mainItem.id}-`, '')}`;
-                                      }
+
+                    {/* Floating Sub-Menu Overlay */}
+                    <AnimatePresence>
+                      {showSubMenu && navItems.find(item => item.id === showSubMenu)?.subItems && (
+                        <motion.div
+                          initial={{ opacity: 0, x: -20, scale: 0.95 }}
+                          animate={{ opacity: 1, x: 0, scale: 1 }}
+                          exit={{ opacity: 0, x: -20, scale: 0.95 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="fixed left-64 top-20 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/20 p-3 min-w-[220px] z-[60]"
+                          onMouseEnter={() => { setKeepNavOpen(true); setSubmenuHovered(true); }}
+                          onMouseLeave={() => {
+                            setShowSubMenu(null);
+                            setKeepNavOpen(false);
+                            setSubmenuHovered(false);
+                            if (!panelHovered) {
+                              setIsExpanded(false);
+                            }
+                          }}
+                        >
+                          <div className="space-y-1">
+                            {navItems.find(item => item.id === showSubMenu)?.subItems?.map((subItem, subIndex) => (
+                              <motion.div
+                                key={subItem.id}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: subIndex * 0.05 }}
+                                className="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer transition-all duration-200 group"
+                                onClick={() => {
+                                  // Navigate to the corresponding route based on subItem id
+                                  const mainItem = navItems.find(item => item.id === showSubMenu);
+                                  if (mainItem) {
+                                    const baseRoute = `/${mainItem.id}`;
+                                    // Use onNavigate instead of directly changing window.location
+                                    if (onNavigate) {
+                                      onNavigate(subItem.id);
+                                    } else {
+                                      window.location.href = `${baseRoute}/${subItem.id.replace(`${mainItem.id}-`, '')}`;
                                     }
-                                    onNavigate && onNavigate(subItem.id);
-                                    setShowSubMenu(null);
-                                    setKeepNavOpen(false);
-                                  }}
-                                >
-                                  <span className="text-sm group-hover:scale-110 transition-transform duration-200">
-                                    {subItem.icon}
-                                  </span>
-                                  <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-                                    {subItem.label}
-                                  </span>
-                                </motion.div>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                                  }
+                                  onNavigate && onNavigate(subItem.id);
+                                  setShowSubMenu(null);
+                                  setKeepNavOpen(false);
+                                }}
+                              >
+                                <span className="text-sm group-hover:scale-110 transition-transform duration-200">
+                                  {subItem.icon}
+                                </span>
+                                <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
+                                  {subItem.label}
+                                </span>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   {/* User Section removed; logout integrated into nav items */}
