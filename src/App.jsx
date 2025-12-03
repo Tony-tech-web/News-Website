@@ -29,7 +29,7 @@ function App() {
 
   useEffect(() => {
     let unsubscribe = null;
-    
+
     if (auth) {
       unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
         if (firebaseUser) {
@@ -93,11 +93,11 @@ function App() {
 
 
   // Navigation wrapper component to handle routing
-  const NavigationWrapper = ({ children, user: wrapperUser, onLogout }) => {
+  const NavigationWrapper = ({ children, user: wrapperUser, onLogout, onNavigate }) => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Add AnimatedNavPanel to all protected pages */}
-        {wrapperUser && <AnimatedNavPanel user={wrapperUser} onLogout={onLogout} />}
+        {wrapperUser && <AnimatedNavPanel user={wrapperUser} onLogout={onLogout} onNavigate={onNavigate} />}
         <div className="pl-6">{children}</div>
       </div>
     );
@@ -129,8 +129,12 @@ function App() {
       }
     };
 
+    const handleNavigate = (path) => {
+      navigate(path);
+    };
+
     return (
-      <NavigationWrapper user={user} onLogout={handleLogout}>
+      <NavigationWrapper user={user} onLogout={handleLogout} onNavigate={handleNavigate}>
         {children}
       </NavigationWrapper>
     );
@@ -138,257 +142,257 @@ function App() {
 
   return (
     <Router>
-        <Suspense fallback={<FullPageLoader />}>
-          <Routes>
-              {/* Public Routes */}
-              <Route 
-                path="/login" 
-                element={
-                  user ? (
-                    <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
-                  ) : (
-                    <Login onLogin={handleLogin} />
-                  )
-                } 
-              />
-              <Route 
-                path="/register" 
-                element={
-                  user ? (
-                    <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
-                  ) : (
-                    <Register />
-                  )
-                } 
-              />
-              <Route 
-                path="/forgot-password" 
-                element={
-                  user ? (
-                    <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
-                  ) : (
-                    <ForgotPassword />
-                  )
-                } 
-              />
+      <Suspense fallback={<FullPageLoader />}>
+        <Routes>
+          {/* Public Routes */}
+          <Route
+            path="/login"
+            element={
+              user ? (
+                <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
+              ) : (
+                <Login onLogin={handleLogin} />
+              )
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              user ? (
+                <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
+              ) : (
+                <Register />
+              )
+            }
+          />
+          <Route
+            path="/forgot-password"
+            element={
+              user ? (
+                <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
+              ) : (
+                <ForgotPassword />
+              )
+            }
+          />
 
-              {/* Protected Routes */}
-              <Route 
-                path="/dashboard" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Dashboard user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/attendance" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <AttendanceSystem user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/users" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Users user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/users/all" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Users user={user} initialFilter="all" />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/users/online" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Users user={user} initialFilter="online" />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/users/staff" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Users user={user} initialFilter="staff" />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/messages" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Messages user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/news" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <NewsFlash user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/news/published" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <NewsFlash user={user} initialTab="published" />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/news/pending" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <NewsFlash user={user} initialTab="pending" />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/news/submit" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <NewsFlash user={user} openSubmit={true} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/analytics" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Analytics user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/settings" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Settings user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/profile/view" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <ProfileView user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/profile/edit" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <ProfileEdit user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/profile/settings" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <ProfileSettings user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/help" 
-                element={
-                  <ProtectedRoute user={user}>
-                    <ProtectedLayout user={user}>
-                      <Help user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
+          {/* Protected Routes */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Dashboard user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/attendance"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <AttendanceSystem user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/users"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Users user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/users/all"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Users user={user} initialFilter="all" />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/users/online"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Users user={user} initialFilter="online" />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/users/staff"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Users user={user} initialFilter="staff" />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/messages"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Messages user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/news"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <NewsFlash user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/news/published"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <NewsFlash user={user} initialTab="published" />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/news/pending"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <NewsFlash user={user} initialTab="pending" />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/news/submit"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <NewsFlash user={user} openSubmit={true} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/analytics"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Analytics user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings/:tab?"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Settings user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile/view"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <ProfileView user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile/edit"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <ProfileEdit user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile/settings"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <ProfileSettings user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/help"
+            element={
+              <ProtectedRoute user={user}>
+                <ProtectedLayout user={user}>
+                  <Help user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
 
-              {/* Admin Only Routes */}
-              <Route 
-                path="/admin" 
-                element={
-                  <ProtectedRoute user={user} requiredRole="admin">
-                    <ProtectedLayout user={user}>
-                      <AdminDashboard user={user} />
-                    </ProtectedLayout>
-                  </ProtectedRoute>
-                } 
-              />
+          {/* Admin Only Routes */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute user={user} requiredRole="admin">
+                <ProtectedLayout user={user}>
+                  <AdminDashboard user={user} />
+                </ProtectedLayout>
+              </ProtectedRoute>
+            }
+          />
 
-              {/* Default Redirects */}
-              <Route 
-                path="/" 
-                element={
-                  user ? (
-                    <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
-                  ) : (
-                    <Navigate to="/login" replace />
-                  )
-                } 
-              />
-              
-              {/* 404 Route */}
-              <Route 
-                path="*" 
-                element={
-                  <div className="min-h-screen flex items-center justify-center">
-                    <div className="text-center">
-                      <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">404</h1>
-                      <p className="text-gray-600 dark:text-gray-400 mb-8">Page not found</p>
-                      <button
-                        onClick={() => window.history.back()}
-                        className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200"
-                      >
-                        Go Back
-                      </button>
-                    </div>
-                  </div>
-                } 
-              />
-            </Routes>
-          </Suspense>
-      </Router>
+          {/* Default Redirects */}
+          <Route
+            path="/"
+            element={
+              user ? (
+                <Navigate to={user.type === 'admin' ? '/admin' : '/dashboard'} replace />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+
+          {/* 404 Route */}
+          <Route
+            path="*"
+            element={
+              <div className="min-h-screen flex items-center justify-center">
+                <div className="text-center">
+                  <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">404</h1>
+                  <p className="text-gray-600 dark:text-gray-400 mb-8">Page not found</p>
+                  <button
+                    onClick={() => window.history.back()}
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200"
+                  >
+                    Go Back
+                  </button>
+                </div>
+              </div>
+            }
+          />
+        </Routes>
+      </Suspense>
+    </Router>
   );
 }
 

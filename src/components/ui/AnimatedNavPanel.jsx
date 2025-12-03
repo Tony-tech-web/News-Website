@@ -269,10 +269,11 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
                               }
                             } else {
                               // Navigate to the corresponding route
+                              const path = `/${item.id}`;
                               if (onNavigate) {
-                                onNavigate(item.id);
+                                onNavigate(path);
                               } else {
-                                window.location.href = `/${item.id}`;
+                                window.location.href = path;
                               }
                               setShowSubMenu(null);
                               setKeepNavOpen(false);
@@ -353,15 +354,35 @@ const AnimatedNavPanel = ({ user, onLogout, currentPage = 'dashboard', onNavigat
                                   // Navigate to the corresponding route based on subItem id
                                   const mainItem = navItems.find(item => item.id === showSubMenu);
                                   if (mainItem) {
-                                    const baseRoute = `/${mainItem.id}`;
-                                    // Use onNavigate instead of directly changing window.location
-                                    if (onNavigate) {
-                                      onNavigate(subItem.id);
+                                    // Construct the path based on the item structure
+                                    let path = '';
+                                    if (mainItem.id === 'settings') {
+                                      // Special case for settings: /settings/general, etc.
+                                      const tabName = subItem.id.replace('settings-', '');
+                                      path = `/settings/${tabName}`;
+                                    } else if (mainItem.id === 'news') {
+                                      // Special case for news: /news/published, etc.
+                                      const tabName = subItem.id.replace('news-', '');
+                                      path = `/news/${tabName}`;
+                                    } else if (mainItem.id === 'users') {
+                                      // Special case for users: /users/all, etc.
+                                      const tabName = subItem.id.replace('users-', '');
+                                      path = `/users/${tabName}`;
+                                    } else if (mainItem.id === 'profile') {
+                                      // Special case for profile
+                                      const tabName = subItem.id.replace('profile-', '');
+                                      path = `/profile/${tabName}`;
                                     } else {
-                                      window.location.href = `${baseRoute}/${subItem.id.replace(`${mainItem.id}-`, '')}`;
+                                      // Default fallback
+                                      path = `/${mainItem.id}/${subItem.id}`;
+                                    }
+
+                                    if (onNavigate) {
+                                      onNavigate(path);
+                                    } else {
+                                      window.location.href = path;
                                     }
                                   }
-                                  onNavigate && onNavigate(subItem.id);
                                   setShowSubMenu(null);
                                   setKeepNavOpen(false);
                                 }}

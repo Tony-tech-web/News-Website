@@ -1,8 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useParams, useNavigate } from 'react-router-dom';
 
 const Settings = ({ user }) => {
-  const [activeTab, setActiveTab] = useState('general');
+  const { tab } = useParams();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState(tab || 'general');
+
+  useEffect(() => {
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [tab]);
+
+  const handleTabChange = (newTab) => {
+    setActiveTab(newTab);
+    navigate(`/settings/${newTab}`);
+  };
   const [notifications, setNotifications] = useState({
     email: true,
     push: true,
@@ -15,22 +29,22 @@ const Settings = ({ user }) => {
     activityStatus: true,
     dataSharing: false,
   });
-  
+
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: { 
+    visible: {
       opacity: 1,
-      transition: { 
-        staggerChildren: 0.1 
-      } 
+      transition: {
+        staggerChildren: 0.1
+      }
     }
   };
-  
+
   const itemVariants = {
     hidden: { y: 20, opacity: 0 },
-    visible: { 
-      y: 0, 
+    visible: {
+      y: 0,
       opacity: 1,
       transition: {
         type: 'spring',
@@ -41,12 +55,12 @@ const Settings = ({ user }) => {
   };
 
   const tabVariants = {
-    inactive: { 
+    inactive: {
       backgroundColor: 'rgba(255, 255, 255, 0.3)',
       color: '#4B5563',
       boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)'
     },
-    active: { 
+    active: {
       backgroundColor: 'rgba(255, 255, 255, 0.7)',
       color: '#1F2937',
       boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
@@ -68,7 +82,7 @@ const Settings = ({ user }) => {
   };
 
   const renderGeneralSettings = () => (
-    <motion.div 
+    <motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -115,18 +129,18 @@ const Settings = ({ user }) => {
         <div className="space-y-4">
           <div className="flex flex-col space-y-2">
             <label className="text-sm text-gray-600">Email</label>
-            <input 
-              type="email" 
-              value={user?.email || 'user@example.com'} 
-              disabled 
+            <input
+              type="email"
+              value={user?.email || 'user@example.com'}
+              disabled
               className="px-4 py-2 rounded-lg border border-gray-200 bg-gray-50 text-gray-500"
             />
           </div>
           <div className="flex flex-col space-y-2">
             <label className="text-sm text-gray-600">Username</label>
-            <input 
-              type="text" 
-              value={user?.username || 'username'} 
+            <input
+              type="text"
+              value={user?.username || 'username'}
               className="px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
             />
           </div>
@@ -143,7 +157,7 @@ const Settings = ({ user }) => {
   );
 
   const renderNotificationSettings = () => (
-    <motion.div 
+    <motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -155,10 +169,10 @@ const Settings = ({ user }) => {
           <div className="flex items-center justify-between">
             <span className="text-gray-700">Email Notifications</span>
             <label className="relative inline-flex items-center cursor-pointer">
-              <input 
-                type="checkbox" 
-                checked={notifications.email} 
-                onChange={() => handleNotificationChange('email')} 
+              <input
+                type="checkbox"
+                checked={notifications.email}
+                onChange={() => handleNotificationChange('email')}
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
@@ -167,10 +181,10 @@ const Settings = ({ user }) => {
           <div className="flex items-center justify-between">
             <span className="text-gray-700">Push Notifications</span>
             <label className="relative inline-flex items-center cursor-pointer">
-              <input 
-                type="checkbox" 
-                checked={notifications.push} 
-                onChange={() => handleNotificationChange('push')} 
+              <input
+                type="checkbox"
+                checked={notifications.push}
+                onChange={() => handleNotificationChange('push')}
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
@@ -179,10 +193,10 @@ const Settings = ({ user }) => {
           <div className="flex items-center justify-between">
             <span className="text-gray-700">SMS Notifications</span>
             <label className="relative inline-flex items-center cursor-pointer">
-              <input 
-                type="checkbox" 
-                checked={notifications.sms} 
-                onChange={() => handleNotificationChange('sms')} 
+              <input
+                type="checkbox"
+                checked={notifications.sms}
+                onChange={() => handleNotificationChange('sms')}
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
@@ -196,17 +210,17 @@ const Settings = ({ user }) => {
         <div className="space-y-4">
           <div className="flex flex-col space-y-2">
             <label className="text-sm text-gray-600">Quiet Hours Start</label>
-            <input 
-              type="time" 
-              defaultValue="22:00" 
+            <input
+              type="time"
+              defaultValue="22:00"
               className="px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
             />
           </div>
           <div className="flex flex-col space-y-2">
             <label className="text-sm text-gray-600">Quiet Hours End</label>
-            <input 
-              type="time" 
-              defaultValue="08:00" 
+            <input
+              type="time"
+              defaultValue="08:00"
               className="px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
             />
           </div>
@@ -223,7 +237,7 @@ const Settings = ({ user }) => {
   );
 
   const renderPrivacySettings = () => (
-    <motion.div 
+    <motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -244,27 +258,27 @@ const Settings = ({ user }) => {
               <option value="none">Private</option>
             </select>
           </div>
-          
+
           <div className="flex items-center justify-between">
             <span className="text-gray-700">Show Activity Status</span>
             <label className="relative inline-flex items-center cursor-pointer">
-              <input 
-                type="checkbox" 
-                checked={privacy.activityStatus} 
-                onChange={() => handlePrivacyChange('activityStatus', !privacy.activityStatus)} 
+              <input
+                type="checkbox"
+                checked={privacy.activityStatus}
+                onChange={() => handlePrivacyChange('activityStatus', !privacy.activityStatus)}
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
             </label>
           </div>
-          
+
           <div className="flex items-center justify-between">
             <span className="text-gray-700">Data Sharing for Improvements</span>
             <label className="relative inline-flex items-center cursor-pointer">
-              <input 
-                type="checkbox" 
-                checked={privacy.dataSharing} 
-                onChange={() => handlePrivacyChange('dataSharing', !privacy.dataSharing)} 
+              <input
+                type="checkbox"
+                checked={privacy.dataSharing}
+                onChange={() => handlePrivacyChange('dataSharing', !privacy.dataSharing)}
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
@@ -297,7 +311,7 @@ const Settings = ({ user }) => {
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-6"
@@ -317,7 +331,7 @@ const Settings = ({ user }) => {
             animate={activeTab === tab ? 'active' : 'inactive'}
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => handleTabChange(tab)}
             className={`px-6 py-3 rounded-xl font-medium backdrop-blur-xl border border-white/50 transition-all duration-300 ${activeTab === tab ? 'shadow-lg' : 'shadow'}`}
           >
             {tab.charAt(0).toUpperCase() + tab.slice(1)}
